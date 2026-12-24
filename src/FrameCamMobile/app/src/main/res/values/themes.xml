@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.FrameCam" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/fc_stage</item>
+        <item name="android:colorBackground">@color/fc_stage</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="colorPrimary">@color/fc_accent</item>
+        <item name="colorPrimaryDark">@color/fc_bg</item>
+        <item name="colorAccent">@color/fc_accent</item>
+        <item name="colorOnPrimary">#FFFFFFFF</item>
+        <item name="colorOnSecondary">#FFFFFFFF</item>
+        <item name="colorSurface">@color/fc_panel</item>
+        <item name="colorOnSurface">@color/fc_text</item>
+        <item name="colorSecondary">@color/fc_jelly_1</item>
+    </style>
+</resources>

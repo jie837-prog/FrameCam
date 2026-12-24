@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Chip">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">34dp</item>
+        <item name="android:background">@drawable/bg_chip</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingLeft">12dp</item>
+        <item name="android:paddingRight">12dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/fc_text</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <style name="ChipSmall">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">26dp</item>
+        <item name="android:background">@drawable/bg_chip</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingLeft">9dp</item>
+        <item name="android:paddingRight">9dp</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:textColor">@color/fc_dim</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <style name="IconButton">
+        <item name="android:layout_width">38dp</item>
+        <item name="android:layout_height">38dp</item>
+        <item name="android:background">@drawable/bg_icon</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="android:padding">8dp</item>
+        <item name="tint">@color/fc_text</item>
+    </style>
+
+    <style name="ModeButton">
+        <item name="android:layout_width">54dp</item>
+        <item name="android:layout_height">34dp</item>
+        <item name="android:background">@drawable/bg_mode</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/fc_text</item>
+        <item name="android:maxLines">1</item>
+    </style>
+    <style name="ParamPill">
+        <item name="android:layout_width">54dp</item>
+        <item name="android:layout_height">42dp</item>
+        <item name="android:background">@drawable/bg_chip</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">9.5sp</item>
+        <item name="android:textColor">@color/fc_text</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:lineSpacingExtra">-3dp</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+</resources>
