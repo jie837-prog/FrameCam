@@ -477,18 +477,18 @@ Restart to restore defaults. The log is at:
 Frame Cam is a direct desktop viewfinder and recorder for cameras. It is not computational photography.
 
 - Sharpness depends on the camera, lens, focus, light, USB bandwidth and the formats reported by the driver.
-- The app does not turn a 720p camera into 4K with AI, and it does not invent detail.
+- The app does not turn a 720p camera into 4K by inventing detail.
 - 40× / 20× are UI ceilings; hardware zoom is tried first, otherwise it is a digital crop.
 - Click-to-focus needs region AF support; the app does not fake a lock.
 - Dual needs two independent cameras.
-- This version does not ship AI denoise, AI upscaling, AI sky replacement or face beautification.
+- This version does not ship denoise, upscaling, sky replacement or face beautification.
 - Some USB 2.0 cameras report very few formats. The Features page may honestly show “0 formats / hardware zoom unsupported”. That is the device, not the app.
 
 ---
 
 ## 20. Privacy
 
-- Every screenshot published in this repository uses an AI-generated fictional mountain lake in the preview area. No real footage is shown.
+- Every screenshot published in this repository uses a fictional demo mountain lake in the preview area. No real footage is shown.
 - The screenshots contain no people, rooms, addresses, file names or account details.
 - Frame Cam processes captures locally and writes files to the folder you choose.
 - The update checker only requests version metadata; it does not upload frames, file names or capture content.
