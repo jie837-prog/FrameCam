@@ -9,8 +9,8 @@
 
 [简体中文](#简体中文) · [English](#english) · [完整说明书](#documentation) · [隐私说明](PRIVACY.md)
 
-> **截图隐私说明**：本仓库所有界面截图中的取景画面，都是 AI 生成的虚构高山湖泊，不是真实拍摄画面，也不包含任何人物、住址、房间或摄像头实拍内容。  
-> **Screenshot privacy**：Every camera preview shown in this repository is an AI-generated fictional mountain lake, not real footage. No people, rooms, addresses or real camera frames are included.
+> **截图隐私说明**：本仓库所有界面截图中的取景画面，都是虚构的演示湖景，不是真实拍摄画面，也不包含任何人物、住址、房间或摄像头实拍内容。  
+> **Screenshot privacy**：Every camera preview shown in this repository is a fictional demo mountain lake, not real footage. No people, rooms, addresses or real camera frames are included.
 
 ---
 
@@ -26,11 +26,11 @@
 - 版本 / Version：**1.4.0**（2026-12-24）
 
 <p align="center">
-  <img src="main-zh.png" alt="Frame Cam 中文主界面，取景区为 AI 生成的虚构风景" width="49%">
-  <img src="main-en.png" alt="Frame Cam English UI with an AI-generated fictional landscape" width="49%">
+  <img src="main-zh.png" alt="Frame Cam 中文主界面，取景区为虚构的演示风景" width="49%">
+  <img src="main-en.png" alt="Frame Cam English UI with a fictional demo landscape" width="49%">
 </p>
 
-<p align="center"><em>左：简体中文界面 · 右：English UI。两张截图的取景画面均为 AI 生成的虚构风景，不是实拍。</em></p>
+<p align="center"><em>左：简体中文界面 · 右：English UI。两张截图的取景画面均为虚构的演示风景，不是实拍。</em></p>
 
 ---
 
@@ -45,7 +45,7 @@ Frame Cam 想补上这块空白：**电脑也应该有一台像相机一样工�
 ### 1.4.0 主要能力
 
 - **五种界面语言**：简体中文、English、한국어、繁體中文、Русский。
-- **26 个实时滤镜**：原片、黑白、硬黑白、胶片、冷调、暖调、青橙、樱粉、褪色、霓虹、夜景、红外、金时、暮色、秋日等；强度默认 **80**。
+- **26 个实时滤镜**：原片、黑白、硬黑白、胶片、冷调、暖调、青橙、樱粉、褪色、霓虹、夜视、红外、金时、暮色、秋日等；强度默认 **80**。
 - **拍摄最高 40×，录像最高 20×**：优先调用摄像头硬件变焦；硬件不支持时自动退回数码裁切，并在界面中说明。
 - **三种模式**：拍摄、录像、双摄。双摄可两路同时预览、同时录制；照片可拼成一张，录像可合并成一个文件或两路分别出片。
 - **顶部参数条**：画幅、格式、连拍张数、色温、曝光、设备、自动模式。点一下展开，再点一下收起；曝光改为可拖动进度条。
@@ -145,11 +145,11 @@ Frame Cam 想补上这块空白：**电脑也应该有一台像相机一样工�
 
 Frame Cam 是**直接驱动摄像头的桌面取景与记录工具**，不是计算摄影软件。
 
-- 实际清晰度取决于摄像头、镜头、对焦、光线、USB 带宽和驱动上报的格式；软件不会把 720p 摄像头“AI 变”成 4K。
+- 实际清晰度取决于摄像头、镜头、对焦、光线、USB 带宽和驱动上报的格式；软件不会把 720p 摄像头凭空变成 4K。
 - 40× / 20× 是界面允许的上限。硬件变焦优先；硬件不支持时是数码裁切，倍率越高越软，这是物理限制。
 - 点击对焦需要摄像头支持区域对焦；不支持时不会伪造“对焦成功”。
 - 双摄需要两台独立摄像头；同一台摄像头的多个输出不能当作两台用。
-- 当前版本不做 AI 降噪、AI 超分、AI 换天或人物美颜；拍到什么，就记录什么。
+- 当前版本不做降噪、超分、换天或人物美颜；拍到什么，就记录什么。
 - 部分 USB 2.0 摄像头只上报少量格式，界面“设备能力”会如实显示“可选格式 0 种 / 硬件变焦 不支持”，这是设备能力，不是软件故障。
 
 ### 故障排查
@@ -279,11 +279,11 @@ Shortcuts can be rebound in Settings → General → Shortcuts. If a combination
 
 Frame Cam is a **direct desktop viewfinder and recorder** for cameras. It is not computational photography.
 
-- Real sharpness depends on the camera, lens, focus, light, USB bandwidth and the formats reported by the driver. The app does not turn a 720p camera into 4K with AI.
+- Real sharpness depends on the camera, lens, focus, light, USB bandwidth and the formats reported by the driver. The app does not turn a 720p camera into 4K by inventing detail.
 - 40× / 20× are UI ceilings. Hardware zoom is used first; without it, the app digitally crops and the image softens at high magnification. That is physics, not a bug.
 - Click-to-focus requires region AF support. When the camera does not support it, the app does not fake a successful lock.
 - Dual requires two independent cameras. Multiple streams from one camera do not count as two.
-- This version does not ship AI denoise, AI upscaling, AI sky replacement or face beautification. It records what the camera gives it.
+- This version does not ship denoise, upscaling, sky replacement or face beautification. It records what the camera gives it.
 - Some USB 2.0 cameras report very few formats. The Features page will honestly show “0 formats / hardware zoom unsupported”; that is the device capability, not an app failure.
 
 ### Troubleshooting
@@ -327,7 +327,7 @@ All preview imagery is synthetic. No real camera footage, people or personal roo
 
 ## Privacy
 
-- Screenshots in this repository use an AI-generated fictional landscape in the preview area. The original capture screenshots are not published.
+- Screenshots in this repository use a fictional demo landscape in the preview area. The original capture screenshots are not published.
 - Frame Cam processes capture locally and writes files to the folder you choose.
 - The update checker only requests version information; it does not upload footage, camera frames or file names.
 - No analytics, no account system, no cloud gallery in this release.
@@ -341,5 +341,7 @@ This repository distributes the **Windows desktop build only**. The Android APK 
 
 Designed and developed by **唐熙杰 / TXJ**, **极帧社 FrameLab FY**.  
 Camera pipeline, WPF interface, five-language UI and release packaging by FrameLab FY.
+
+防伪标识 / Anti-counterfeit mark: `TXJ-D11M12Y50-VORTEX-FRAMELABFY-DLZS-PYI`
 
 © 2026 极帧社 FrameLab FY. All rights reserved.
