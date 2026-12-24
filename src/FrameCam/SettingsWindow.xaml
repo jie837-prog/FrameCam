@@ -1,0 +1,513 @@
+<Window x:Class="FrameCam.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="设置" Width="780" Height="604"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner"
+        FontFamily="Microsoft YaHei UI"
+        TextOptions.TextFormattingMode="Ideal">
+    <Window.Resources>
+        <Style x:Key="BareButton" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 果冻开关 -->
+        <Style x:Key="Switch" TargetType="ToggleButton">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="pill" Width="44" Height="24" CornerRadius="12"
+                                Background="#14FFFFFF" BorderBrush="#28FFFFFF" BorderThickness="1">
+                            <Ellipse x:Name="knob" Width="17" Height="17" Fill="#A6A6B6"
+                                     HorizontalAlignment="Left" Margin="3,0,0,0" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="pill" Property="Background" Value="#5B4BFF" />
+                                <Setter TargetName="pill" Property="BorderBrush" Value="#8B7CFF" />
+                                <Setter TargetName="knob" Property="Fill" Value="#FFFFFF" />
+                                <Setter TargetName="knob" Property="HorizontalAlignment" Value="Right" />
+                                <Setter TargetName="knob" Property="Margin" Value="0,0,3,0" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border x:Name="Shell" CornerRadius="26" Background="#F20C0C12" BorderBrush="#26FFFFFF" BorderThickness="1">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="40" ShadowDepth="10" Opacity="0.55" Color="#000000" />
+        </Border.Effect>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="198" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- 左栏导航 -->
+            <Border x:Name="NavPane" Grid.Column="0" Background="#08080E" CornerRadius="26,0,0,26">
+                <Grid Margin="20,26,16,20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" MouseLeftButtonDown="Drag">
+                        <TextBlock x:Name="SetTitle" Text="设置" FontSize="21" FontWeight="SemiBold" Foreground="#F2F2F8" />
+                        <TextBlock x:Name="SetSubtitle" Text="极帧相机 · Frame Cam" FontSize="10.5" Foreground="#6E6E7E" Margin="0,5,0,0" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Margin="0,26,0,0">
+                        <Button Style="{StaticResource BareButton}" Tag="0" Click="Nav_Click">
+                            <Border x:Name="NavGenBd" CornerRadius="13" Padding="12,10" Margin="0,0,0,4">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock x:Name="NavGenIc" Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="13"
+                                               Foreground="#8E8E9C" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="NavGenTx" Text="通用" FontSize="12" Foreground="#C6C6D2"
+                                               Margin="10,0,0,0" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                        </Button>
+                        <Button Style="{StaticResource BareButton}" Tag="1" Click="Nav_Click">
+                            <Border x:Name="NavAppBd" CornerRadius="13" Padding="12,10" Margin="0,0,0,4">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock x:Name="NavAppIc" Text="&#xE790;" FontFamily="Segoe MDL2 Assets" FontSize="13"
+                                               Foreground="#8E8E9C" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="NavAppTx" Text="外观" FontSize="12" Foreground="#C6C6D2"
+                                               Margin="10,0,0,0" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                        </Button>
+                        <Button Style="{StaticResource BareButton}" Tag="2" Click="Nav_Click">
+                            <Border x:Name="NavLangBd" CornerRadius="13" Padding="12,10" Margin="0,0,0,4">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock x:Name="NavLangIc" Text="&#xE8C1;" FontFamily="Segoe MDL2 Assets" FontSize="13"
+                                               Foreground="#8E8E9C" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="NavLangTx" Text="语言" FontSize="12" Foreground="#C6C6D2"
+                                               Margin="10,0,0,0" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                        </Button>
+                        <Button Style="{StaticResource BareButton}" Tag="3" Click="Nav_Click">
+                            <Border x:Name="NavFnBd" CornerRadius="13" Padding="12,10" Margin="0,0,0,4">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock x:Name="NavFnIc" Text="&#xE9F9;" FontFamily="Segoe MDL2 Assets" FontSize="13"
+                                               Foreground="#8E8E9C" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="NavFnTx" Text="功能" FontSize="12" Foreground="#C6C6D2"
+                                               Margin="10,0,0,0" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                        </Button>
+                        <Button Style="{StaticResource BareButton}" Tag="4" Click="Nav_Click">
+                            <Border x:Name="NavAboutBd" CornerRadius="13" Padding="12,10">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock x:Name="NavAboutIc" Text="&#xE946;" FontFamily="Segoe MDL2 Assets" FontSize="13"
+                                               Foreground="#8E8E9C" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="NavAboutTx" Text="关于" FontSize="12" Foreground="#C6C6D2"
+                                               Margin="10,0,0,0" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                        </Button>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2">
+                        <TextBlock x:Name="VerMini" Text="v1.4.0" FontSize="10.5" Foreground="#7E7E90" />
+                        <TextBlock Text="TXJ · FrameLab FY" FontSize="9.5" Foreground="#4E4E5E" Margin="0,3,0,0" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- 右栏内容 -->
+            <Grid Grid.Column="1" Margin="28,26,28,20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" MouseLeftButtonDown="Drag">
+
+                    <!-- 通用 -->
+                    <ScrollViewer x:Name="PageGeneral" VerticalScrollBarVisibility="Hidden">
+                        <StackPanel>
+                            <TextBlock x:Name="GenTitle" Text="通用" FontSize="17" FontWeight="SemiBold" Foreground="#F0F0F6" />
+                            <TextBlock x:Name="GenSub" Text="保存位置与默认摄像头" FontSize="10.5" Foreground="#6E6E7E" Margin="0,5,0,0" />
+
+                            <Border Margin="0,20,0,0" CornerRadius="16" Background="#10FFFFFF" BorderBrush="#1CFFFFFF" BorderThickness="1" Padding="18,15">
+                                <StackPanel>
+                                    <TextBlock x:Name="FolderTitle" Text="保存目录" FontSize="11" Foreground="#8C8C9C" />
+                                    <TextBox x:Name="FolderInput" Margin="0,10,0,0" Padding="10,7" FontSize="11"
+                                             Background="#14FFFFFF" Foreground="#C8C8D6" BorderBrush="#28FFFFFF"
+                                             BorderThickness="1" CaretBrush="#8B7CFF" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                        <Button x:Name="BtnFolderApply" Style="{StaticResource BareButton}" Click="FolderApply_Click">
+                                            <Border x:Name="BtnFolderApplyBd" CornerRadius="11" Background="#5B4BFF" Padding="14,8">
+                                                <TextBlock x:Name="BtnFolderApplyTx" Text="应用" FontSize="11" Foreground="#FFFFFF" />
+                                            </Border>
+                                        </Button>
+                                        <Button x:Name="BtnFolder" Style="{StaticResource BareButton}" Margin="8,0,0,0" Click="Folder_Click">
+                                            <Border x:Name="BtnFolderBd" CornerRadius="11" Background="#18FFFFFF" BorderBrush="#2AFFFFFF"
+                                                    BorderThickness="1" Padding="14,8">
+                                                <TextBlock x:Name="BtnFolderTx" Text="打开目录" FontSize="11" Foreground="#DCDCE6" />
+                                            </Border>
+                                        </Button>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Margin="0,12,0,0" CornerRadius="16" Background="#10FFFFFF" BorderBrush="#1CFFFFFF" BorderThickness="1" Padding="18,15">
+                                <StackPanel>
+                                    <Grid>
+                                        <TextBlock x:Name="DevTitle" Text="默认摄像头" FontSize="11" Foreground="#8C8C9C" />
+                                        <Button Style="{StaticResource BareButton}" HorizontalAlignment="Right" Click="RefreshDev_Click">
+                                            <Border x:Name="BtnRefreshBd" CornerRadius="9" Background="#18FFFFFF" Padding="10,4">
+                                                <TextBlock x:Name="BtnRefreshTx" Text="重新扫描" FontSize="10" Foreground="#B8B8C8" />
+                                            </Border>
+                                        </Button>
+                                    </Grid>
+                                    <TextBlock x:Name="DevHint" Text="下次启动优先连接这一台" FontSize="10" Foreground="#6E6E80" Margin="0,8,0,0" />
+                                    <StackPanel x:Name="DeviceList" Margin="0,10,0,0" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- 外观 -->
+                    <ScrollViewer x:Name="PageAppearance" Visibility="Collapsed" VerticalScrollBarVisibility="Hidden">
+                        <StackPanel>
+                            <TextBlock x:Name="AppTitle" Text="外观" FontSize="17" FontWeight="SemiBold" Foreground="#F0F0F6" />
+                            <TextBlock x:Name="AppSub" Text="主题与快门质感" FontSize="10.5" Foreground="#6E6E7E" Margin="0,5,0,0" />
+
+                            <Border Margin="0,20,0,0" CornerRadius="16" Background="#10FFFFFF" BorderBrush="#1CFFFFFF" BorderThickness="1" Padding="18,15">
+                                <StackPanel>
+                                    <TextBlock x:Name="ThemeTitle" Text="主题" FontSize="11" Foreground="#8C8C9C" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                        <Button Style="{StaticResource BareButton}" Tag="dark" Click="Theme_Click">
+                                            <Border x:Name="ThemeDarkBd" CornerRadius="12" Background="#18FFFFFF" Padding="18,9">
+                                                <TextBlock x:Name="ThemeDarkTx" Text="深色" FontSize="11.5" Foreground="#B8B8C6" />
+                                            </Border>
+                                        </Button>
+                                        <Button Style="{StaticResource BareButton}" Tag="light" Margin="8,0,0,0" Click="Theme_Click">
+                                            <Border x:Name="ThemeLightBd" CornerRadius="12" Background="#18FFFFFF" Padding="18,9">
+                                                <TextBlock x:Name="ThemeLightTx" Text="浅色" FontSize="11.5" Foreground="#B8B8C6" />
+                                            </Border>
+                                        </Button>
+                                        <Button Style="{StaticResource BareButton}" Tag="system" Margin="8,0,0,0" Click="Theme_Click">
+                                            <Border x:Name="ThemeSysBd" CornerRadius="12" Background="#18FFFFFF" Padding="18,9">
+                                                <TextBlock x:Name="ThemeSysTx" Text="跟随系统" FontSize="11.5" Foreground="#B8B8C6" />
+                                            </Border>
+                                        </Button>
+                                    </StackPanel>
+                                    <TextBlock x:Name="ThemeHint" Text="浅色模式会把整页变白，文字与图标自动反相"
+                                               FontSize="10" Foreground="#6E6E80" Margin="0,10,0,0" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Margin="0,12,0,0" CornerRadius="16" Background="#10FFFFFF" BorderBrush="#1CFFFFFF" BorderThickness="1" Padding="18,15">
+                                <StackPanel>
+                                    <TextBlock x:Name="StyleTitle" Text="快门键质感" FontSize="11" Foreground="#8C8C9C" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                        <Button Style="{StaticResource BareButton}" Tag="jelly" Click="Style_Click">
+                                            <Border x:Name="StyleJellyBd" CornerRadius="12" Background="#18FFFFFF" Padding="16,9">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Ellipse Width="10" Height="10" Fill="#8B7CFF" VerticalAlignment="Center" />
+                                                    <TextBlock x:Name="StyleJellyTx" Text="果冻紫" FontSize="11.5" Foreground="#B8B8C6" Margin="8,0,0,0" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Button>
+                                        <Button Style="{StaticResource BareButton}" Tag="white" Margin="8,0,0,0" Click="Style_Click">
+                                            <Border x:Name="StyleWhiteBd" CornerRadius="12" Background="#18FFFFFF" Padding="16,9">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Ellipse Width="10" Height="10" Fill="#FFFFFF" VerticalAlignment="Center" />
+                                                    <TextBlock x:Name="StyleWhiteTx" Text="白色经典" FontSize="11.5" Foreground="#B8B8C6" Margin="8,0,0,0" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Button>
+                                        <Button Style="{StaticResource BareButton}" Tag="dark" Margin="8,0,0,0" Click="Style_Click">
+                                            <Border x:Name="StyleDarkBd" CornerRadius="12" Background="#18FFFFFF" Padding="16,9">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Ellipse Width="10" Height="10" Fill="#16161A" VerticalAlignment="Center" />
+                                                    <TextBlock x:Name="StyleDarkTx" Text="深色经典" FontSize="11.5" Foreground="#B8B8C6" Margin="8,0,0,0" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Button>
+                                    </StackPanel>
+                                    <TextBlock x:Name="StyleHint" Text="只改选中态与快门的配色，不影响画面本身"
+                                               FontSize="10" Foreground="#6E6E80" Margin="0,10,0,0" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- 语言 -->
+                    <StackPanel x:Name="PageLanguage" Visibility="Collapsed">
+                        <TextBlock x:Name="LangTitle" Text="语言" FontSize="17" FontWeight="SemiBold" Foreground="#F0F0F6" />
+                        <TextBlock x:Name="LangSub" Text="界面语言" FontSize="10.5" Foreground="#6E6E7E" Margin="0,5,0,0" />
+                        <Border Margin="0,20,0,0" CornerRadius="16" Background="#10FFFFFF" BorderBrush="#1CFFFFFF" BorderThickness="1" Padding="18,15">
+                            <StackPanel>
+                                <TextBlock x:Name="LangCardTitle" Text="切换后立即生效" FontSize="11" Foreground="#8C8C9C" />
+                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                    <Button Style="{StaticResource BareButton}" Tag="zh" Click="Lang_Click">
+                                        <Border x:Name="LangZhBd" CornerRadius="12" Background="#18FFFFFF" Padding="20,9">
+                                            <TextBlock x:Name="LangZhTx" Text="中文" FontSize="11.5" Foreground="#B8B8C6" />
+                                        </Border>
+                                    </Button>
+                                    <Button Style="{StaticResource BareButton}" Tag="en" Margin="8,0,0,0" Click="Lang_Click">
+                                        <Border x:Name="LangEnBd" CornerRadius="12" Background="#18FFFFFF" Padding="20,9">
+                                            <TextBlock x:Name="LangEnTx" Text="English" FontSize="11.5" Foreground="#B8B8C6" />
+                                        </Border>
+                                    </Button>
+                                    <Button Style="{StaticResource BareButton}" Tag="ko" Margin="8,0,0,0" Click="Lang_Click">
+                                        <Border x:Name="LangKoBd" CornerRadius="12" Background="#18FFFFFF" Padding="14,9">
+                                            <TextBlock x:Name="LangKoTx" Text="한국어" FontSize="11.5" Foreground="#B8B8C6" />
+                                        </Border>
+                                    </Button>
+                                    <Button Style="{StaticResource BareButton}" Tag="zh-Hant" Margin="8,0,0,0" Click="Lang_Click">
+                                        <Border x:Name="LangHantBd" CornerRadius="12" Background="#18FFFFFF" Padding="14,9">
+                                            <TextBlock x:Name="LangHantTx" Text="繁體中文" FontSize="11.5" Foreground="#B8B8C6" />
+                                        </Border>
+                                    </Button>
+                                    <Button Style="{StaticResource BareButton}" Tag="ru" Margin="8,0,0,0" Click="Lang_Click">
+                                        <Border x:Name="LangRuBd" CornerRadius="12" Background="#18FFFFFF" Padding="14,9">
+                                            <TextBlock x:Name="LangRuTx" Text="Русский" FontSize="11.5" Foreground="#B8B8C6" />
+                                        </Border>
+                                    </Button>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- 功能 -->
+                    <ScrollViewer x:Name="PageFunction" Visibility="Collapsed" VerticalScrollBarVisibility="Hidden">
+                        <StackPanel>
+                            <TextBlock x:Name="FnTitle" Text="功能" FontSize="17" FontWeight="SemiBold" Foreground="#F0F0F6" />
+                            <TextBlock x:Name="FnSub" Text="取景辅助与设备能力" FontSize="10.5" Foreground="#6E6E7E" Margin="0,5,0,0" />
+
+                            <Border Margin="0,20,0,0" CornerRadius="16" Background="#10FFFFFF" BorderBrush="#1CFFFFFF" BorderThickness="1" Padding="18,6">
+                                <StackPanel>
+                                    <Grid Height="42">
+                                        <TextBlock x:Name="SoundLbl" Text="快门声音" FontSize="11.5" Foreground="#C4C4D0" VerticalAlignment="Center" />
+                                        <ToggleButton x:Name="SoundToggle" Style="{StaticResource Switch}" HorizontalAlignment="Right" VerticalAlignment="Center" Click="Toggle_Changed" />
+                                    </Grid>
+                                    <Grid Height="42">
+                                        <TextBlock x:Name="GridLbl" Text="九宫格辅助线" FontSize="11.5" Foreground="#C4C4D0" VerticalAlignment="Center" />
+                                        <ToggleButton x:Name="GridToggle" Style="{StaticResource Switch}" HorizontalAlignment="Right" VerticalAlignment="Center" Click="Toggle_Changed" />
+                                    </Grid>
+                                    <Grid Height="42">
+                                        <TextBlock x:Name="LevelLbl" Text="水平仪" FontSize="11.5" Foreground="#C4C4D0" VerticalAlignment="Center" />
+                                        <ToggleButton x:Name="LevelToggle" Style="{StaticResource Switch}" HorizontalAlignment="Right" VerticalAlignment="Center" Click="Toggle_Changed" />
+                                    </Grid>
+                                    <Grid Height="42">
+                                        <TextBlock x:Name="HistoLbl" Text="直方图" FontSize="11.5" Foreground="#C4C4D0" VerticalAlignment="Center" />
+                                        <ToggleButton x:Name="HistoToggle" Style="{StaticResource Switch}" HorizontalAlignment="Right" VerticalAlignment="Center" Click="Toggle_Changed" />
+                                    </Grid>
+                                    <Grid Height="42">
+                                        <TextBlock x:Name="DenoiseLbl" Text="拍照降噪" FontSize="11.5" Foreground="#C4C4D0" VerticalAlignment="Center" />
+                                        <ToggleButton x:Name="DenoiseToggle" Style="{StaticResource Switch}" HorizontalAlignment="Right" VerticalAlignment="Center" Click="Toggle_Changed" />
+                                    </Grid>
+                                    <Grid Height="42">
+                                        <TextBlock x:Name="TrayLbl" Text="关闭后驻留托盘" FontSize="11.5" Foreground="#C4C4D0" VerticalAlignment="Center" />
+                                        <ToggleButton x:Name="TrayToggle" Style="{StaticResource Switch}" HorizontalAlignment="Right" VerticalAlignment="Center" Click="Toggle_Changed" />
+                                    </Grid>
+                                    <Grid Height="42">
+                                        <TextBlock x:Name="ClickFocusLbl" Text="点击画面对焦" FontSize="11.5" Foreground="#C4C4D0" VerticalAlignment="Center" />
+                                        <ToggleButton x:Name="ClickFocusToggle" Style="{StaticResource Switch}" HorizontalAlignment="Right" VerticalAlignment="Center" Click="Toggle_Changed" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Margin="0,12,0,0" CornerRadius="16" Background="#10FFFFFF" BorderBrush="#1CFFFFFF" BorderThickness="1" Padding="18,15">
+                                <StackPanel>
+                                    <TextBlock x:Name="CapTitle" Text="当前设备能力" FontSize="11" Foreground="#8C8C9C" />
+                                    <TextBlock x:Name="CapText" Text="未连接" FontSize="10.5" Foreground="#B4B4C4" Margin="0,10,0,0"
+                                               TextWrapping="Wrap" LineHeight="19" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Margin="0,12,0,0" CornerRadius="16" Background="#10FFFFFF" BorderBrush="#1CFFFFFF" BorderThickness="1" Padding="18,6">
+                                <StackPanel>
+                                    <Grid Height="34">
+                                        <TextBlock x:Name="KeyTitle" Text="快捷键" FontSize="11" Foreground="#8C8C9C" VerticalAlignment="Center" />
+                                        <TextBlock x:Name="KeyHint" Text="点一下右侧组合键，再按新的按键" FontSize="9.5" Foreground="#6E6E7E" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                    </Grid>
+                                        <Grid Height="38">
+                                            <TextBlock Text="拍照" FontSize="11.5" Foreground="#C4C4D0" VerticalAlignment="Center" />
+                                            <Button x:Name="KeyShot" Tag="shot" Click="Shortcut_Click" Style="{StaticResource BareButton}"
+                                                    HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                <Border CornerRadius="9" Background="#1AFFFFFF" BorderBrush="#28FFFFFF" BorderThickness="1" Padding="12,5">
+                                                    <TextBlock Text="Ctrl+Enter" FontSize="10.5" Foreground="#DCDCE8" />
+                                                </Border>
+                                            </Button>
+                                        </Grid>
+                                        <Grid Height="38">
+                                            <TextBlock Text="录像模式" FontSize="11.5" Foreground="#C4C4D0" VerticalAlignment="Center" />
+                                            <Button x:Name="KeyVideo" Tag="video" Click="Shortcut_Click" Style="{StaticResource BareButton}"
+                                                    HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                <Border CornerRadius="9" Background="#1AFFFFFF" BorderBrush="#28FFFFFF" BorderThickness="1" Padding="12,5">
+                                                    <TextBlock Text="Ctrl+Enter" FontSize="10.5" Foreground="#DCDCE8" />
+                                                </Border>
+                                            </Button>
+                                        </Grid>
+                                        <Grid Height="38">
+                                            <TextBlock Text="拍照模式" FontSize="11.5" Foreground="#C4C4D0" VerticalAlignment="Center" />
+                                            <Button x:Name="KeyPhoto" Tag="photo" Click="Shortcut_Click" Style="{StaticResource BareButton}"
+                                                    HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                <Border CornerRadius="9" Background="#1AFFFFFF" BorderBrush="#28FFFFFF" BorderThickness="1" Padding="12,5">
+                                                    <TextBlock Text="Ctrl+Enter" FontSize="10.5" Foreground="#DCDCE8" />
+                                                </Border>
+                                            </Button>
+                                        </Grid>
+                                        <Grid Height="38">
+                                            <TextBlock Text="双摄开关" FontSize="11.5" Foreground="#C4C4D0" VerticalAlignment="Center" />
+                                            <Button x:Name="KeyDual" Tag="dual" Click="Shortcut_Click" Style="{StaticResource BareButton}"
+                                                    HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                <Border CornerRadius="9" Background="#1AFFFFFF" BorderBrush="#28FFFFFF" BorderThickness="1" Padding="12,5">
+                                                    <TextBlock Text="Ctrl+Enter" FontSize="10.5" Foreground="#DCDCE8" />
+                                                </Border>
+                                            </Button>
+                                        </Grid>
+                                        <Grid Height="38">
+                                            <TextBlock Text="滤镜 上一条" FontSize="11.5" Foreground="#C4C4D0" VerticalAlignment="Center" />
+                                            <Button x:Name="KeyFilterUp" Tag="filterUp" Click="Shortcut_Click" Style="{StaticResource BareButton}"
+                                                    HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                <Border CornerRadius="9" Background="#1AFFFFFF" BorderBrush="#28FFFFFF" BorderThickness="1" Padding="12,5">
+                                                    <TextBlock Text="Ctrl+Enter" FontSize="10.5" Foreground="#DCDCE8" />
+                                                </Border>
+                                            </Button>
+                                        </Grid>
+                                        <Grid Height="38">
+                                            <TextBlock Text="滤镜 下一条" FontSize="11.5" Foreground="#C4C4D0" VerticalAlignment="Center" />
+                                            <Button x:Name="KeyFilterDown" Tag="filterDown" Click="Shortcut_Click" Style="{StaticResource BareButton}"
+                                                    HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                <Border CornerRadius="9" Background="#1AFFFFFF" BorderBrush="#28FFFFFF" BorderThickness="1" Padding="12,5">
+                                                    <TextBlock Text="Ctrl+Enter" FontSize="10.5" Foreground="#DCDCE8" />
+                                                </Border>
+                                            </Button>
+                                        </Grid>
+                                        <Grid Height="38">
+                                            <TextBlock Text="变焦 +" FontSize="11.5" Foreground="#C4C4D0" VerticalAlignment="Center" />
+                                            <Button x:Name="KeyZoomIn" Tag="zoomIn" Click="Shortcut_Click" Style="{StaticResource BareButton}"
+                                                    HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                <Border CornerRadius="9" Background="#1AFFFFFF" BorderBrush="#28FFFFFF" BorderThickness="1" Padding="12,5">
+                                                    <TextBlock Text="Ctrl+Enter" FontSize="10.5" Foreground="#DCDCE8" />
+                                                </Border>
+                                            </Button>
+                                        </Grid>
+                                        <Grid Height="38">
+                                            <TextBlock Text="变焦 −" FontSize="11.5" Foreground="#C4C4D0" VerticalAlignment="Center" />
+                                            <Button x:Name="KeyZoomOut" Tag="zoomOut" Click="Shortcut_Click" Style="{StaticResource BareButton}"
+                                                    HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                <Border CornerRadius="9" Background="#1AFFFFFF" BorderBrush="#28FFFFFF" BorderThickness="1" Padding="12,5">
+                                                    <TextBlock Text="Ctrl+Enter" FontSize="10.5" Foreground="#DCDCE8" />
+                                                </Border>
+                                            </Button>
+                                        </Grid>
+                                        <Grid Height="38">
+                                            <TextBlock Text="镜像开关" FontSize="11.5" Foreground="#C4C4D0" VerticalAlignment="Center" />
+                                            <Button x:Name="KeyMirror" Tag="mirror" Click="Shortcut_Click" Style="{StaticResource BareButton}"
+                                                    HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                <Border CornerRadius="9" Background="#1AFFFFFF" BorderBrush="#28FFFFFF" BorderThickness="1" Padding="12,5">
+                                                    <TextBlock Text="Ctrl+Enter" FontSize="10.5" Foreground="#DCDCE8" />
+                                                </Border>
+                                            </Button>
+                                        </Grid>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- 关于 -->
+                    <ScrollViewer x:Name="PageAbout" Visibility="Collapsed" VerticalScrollBarVisibility="Hidden">
+                        <StackPanel>
+                            <TextBlock x:Name="AboutTitle" Text="关于" FontSize="17" FontWeight="SemiBold" Foreground="#F0F0F6" />
+                            <TextBlock x:Name="AboutSub" Text="版本、更新与链接" FontSize="10.5" Foreground="#6E6E7E" Margin="0,5,0,0" />
+
+                            <Border Margin="0,20,0,0" CornerRadius="16" Background="#10FFFFFF" BorderBrush="#1CFFFFFF" BorderThickness="1" Padding="18,15">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock x:Name="VerLabel" Text="当前版本" FontSize="11" Foreground="#8C8C9C" VerticalAlignment="Center" />
+                                        <Border Margin="10,0,0,0" CornerRadius="8" Background="#226E8BFF" Padding="8,3">
+                                            <TextBlock x:Name="VerValue" Text="v1.4.0" FontSize="11.5" Foreground="#B9C2FF"
+                                                       FontFamily="Segoe UI Variable Display, Microsoft YaHei UI" FontWeight="SemiBold" />
+                                        </Border>
+                                        <Border Margin="6,0,0,0" CornerRadius="8" Background="#1422C55E" Padding="8,3">
+                                            <TextBlock Text="self-contained" FontSize="9.5" Foreground="#7FE0A8" />
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock x:Name="VerBuild" Text="win-x64 · .NET 内置" FontSize="10" Foreground="#6E6E7E" Margin="0,9,0,0" />
+                                    <TextBlock x:Name="CheckStatus" Text="" FontSize="10.5" Foreground="#9AA0C8" Margin="0,10,0,0" TextWrapping="Wrap" />
+                                    <ProgressBar x:Name="UpdateProgress" Height="4" Margin="0,9,0,0" Minimum="0" Maximum="100"
+                                                 Visibility="Collapsed" Background="#18FFFFFF" Foreground="#7E8DFF"
+                                                 BorderThickness="0" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                        <Button Style="{StaticResource BareButton}" Click="Check_Click">
+                                            <Border x:Name="BtnCheckBd" CornerRadius="11" Background="#5B4BFF" Padding="18,9">
+                                                <TextBlock x:Name="BtnCheckTx" Text="检查更新" FontSize="11.5" Foreground="#FFFFFF" />
+                                            </Border>
+                                        </Button>
+                                        <Button x:Name="BtnNew" Style="{StaticResource BareButton}" Margin="8,0,0,0" Click="OpenNew_Click"
+                                                Visibility="Collapsed">
+                                            <Border x:Name="BtnNewBd" CornerRadius="11" Background="#226E8BFF" BorderBrush="#5B7BFF"
+                                                    BorderThickness="1" Padding="16,9">
+                                                <TextBlock x:Name="BtnNewTx" Text="查看新版本" FontSize="11.5" Foreground="#C9D2FF" />
+                                            </Border>
+                                        </Button>
+                                        <Button Style="{StaticResource BareButton}" Margin="8,0,0,0" Click="Site_Click">
+                                            <Border x:Name="BtnSiteBd" CornerRadius="11" Background="#18FFFFFF" BorderBrush="#2AFFFFFF"
+                                                    BorderThickness="1" Padding="16,9">
+                                                <TextBlock x:Name="BtnSiteTx" Text="打开官网" FontSize="11.5" Foreground="#DCDCE6" />
+                                            </Border>
+                                        </Button>
+                                        <Button Style="{StaticResource BareButton}" Margin="8,0,0,0" Click="Repo_Click">
+                                            <Border x:Name="BtnRepoBd" CornerRadius="11" Background="#18FFFFFF" BorderBrush="#2AFFFFFF"
+                                                    BorderThickness="1" Padding="16,9">
+                                                <TextBlock x:Name="BtnRepoTx" Text="打开 GitHub" FontSize="11.5" Foreground="#DCDCE6" />
+                                            </Border>
+                                        </Button>
+                                        <Button Style="{StaticResource BareButton}" Margin="8,0,0,0" Click="Log_Click">
+                                            <Border x:Name="BtnLogBd" CornerRadius="11" Background="#18FFFFFF" BorderBrush="#2AFFFFFF"
+                                                    BorderThickness="1" Padding="16,9">
+                                                <TextBlock x:Name="BtnLogTx" Text="实时日志" FontSize="11.5" Foreground="#DCDCE6" />
+                                            </Border>
+                                        </Button>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Margin="0,12,0,0" CornerRadius="16" Background="#10FFFFFF" BorderBrush="#1CFFFFFF" BorderThickness="1" Padding="18,15">
+                                <StackPanel>
+                                    <TextBlock x:Name="LogTitle" Text="更新日志" FontSize="11" Foreground="#8C8C9C" />
+                                    <TextBlock x:Name="LogText" Text="" FontSize="10.5" Foreground="#B4B4C4" Margin="0,10,0,0"
+                                               TextWrapping="Wrap" LineHeight="20" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+
+                <Grid Grid.Row="1" Margin="0,14,0,0">
+                    <TextBlock x:Name="FooterText" Text="极帧社 FrameLab FY · TXJ" FontSize="9.5" Foreground="#4E4E5E" VerticalAlignment="Center" />
+                    <Button Style="{StaticResource BareButton}" HorizontalAlignment="Right" Click="Close_Click">
+                        <Border x:Name="BtnDoneBd" CornerRadius="11" Background="#18FFFFFF" BorderBrush="#2AFFFFFF"
+                                BorderThickness="1" Padding="22,9">
+                            <TextBlock x:Name="BtnDoneTx" Text="完成" FontSize="11.5" Foreground="#DCDCE6" />
+                        </Border>
+                    </Button>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
