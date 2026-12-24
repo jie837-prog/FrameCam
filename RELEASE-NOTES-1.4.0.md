@@ -34,7 +34,7 @@ Frame Cam 1.4.0 是一次“把它做得更像一台真正的桌面相机”的�
 
 - 本仓库只分发 **Windows 桌面版**，不包含 Android APK。
 - 压缩包内是 `FrameCam.exe` 加运行文件；请整目录解压，不要只取 EXE。
-- 取景清晰度取决于摄像头、镜头、对焦、光线、USB 带宽与驱动上报格式，本版不做 AI 超分或 AI 降噪。
+- 取景清晰度取决于摄像头、镜头、对焦、光线、USB 带宽与驱动上报格式，本版不做超分或降噪。
 
 ---
 
@@ -65,7 +65,7 @@ Frame Cam 1.4.0 is the release that makes the app behave more like a real deskto
 
 - This repository distributes the **Windows desktop build only**. No Android APK is included.
 - The archive contains `FrameCam.exe` plus runtime files. Extract the whole folder; do not take the EXE alone.
-- Preview sharpness depends on the camera, lens, focus, light, USB bandwidth and driver-reported formats. This release does not add AI upscaling or AI denoise.
+- Preview sharpness depends on the camera, lens, focus, light, USB bandwidth and driver-reported formats. This release does not add upscaling or denoise.
 
 ---
 
@@ -74,8 +74,8 @@ Frame Cam 1.4.0 is the release that makes the app behave more like a real deskto
 | File | Description |
 | --- | --- |
 | `FrameCam-1.4.0-win64.zip` | Windows x64 self-contained desktop package |
-| `main-zh.png` | Chinese main UI, AI-generated demo landscape |
-| `main-en.png` | English main UI, AI-generated demo landscape |
+| `main-zh.png` | Chinese main UI, fictional demo landscape |
+| `main-en.png` | English main UI, fictional demo landscape |
 | `FrameCam-Manual-zh-CN.md` | Chinese manual |
 | `FrameCam-Manual-en.md` | English manual |
 
