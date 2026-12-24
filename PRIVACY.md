@@ -4,7 +4,7 @@
 
 ## 1. The screenshots in this repository are synthetic
 
-Every camera-preview area in the published screenshots uses an **AI-generated fictional mountain lake**. The image contains no person, no room, no address, no real location and no camera footage.
+Every camera-preview area in the published screenshots uses a **fictional demo mountain lake**. The image contains no person, no room, no address, no real location and no camera footage.
 
 The original verification captures — the ones taken from a real camera during development — are not published in this repository. They stay in the local project workspace and are used only for internal UI checks.
 
