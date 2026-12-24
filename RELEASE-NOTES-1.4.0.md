@@ -3,7 +3,7 @@
 **Release date:** 2026-12-24  
 **Platform:** Windows 10 / 11, 64-bit  
 **Package:** `FrameCam-1.4.0-win64.zip`  
-**Size:** approximately 42.6 MB
+**Size:** 42,558,888 bytes (40.6 MiB)
 
 ---
 
