@@ -302,6 +302,13 @@ Full English manual: [FrameCam-Manual-en.md](FrameCam-Manual-en.md).
 
 ---
 
+## Source code / 源码
+
+- **Windows desktop (WPF, C#)**：<https://github.com/jie837-prog/FrameCam/tree/main/src/FrameCam>
+- **Android (Kotlin)**：<https://github.com/jie837-prog/FrameCam/tree/main/src/FrameCamMobile>
+- 本仓库公开 1.4.0 桌面版源码与配套 Android 工程源码；不发布 APK。
+- This repository publishes the 1.4.0 desktop source and the matching Android project source. No APK binary is published.
+
 ## Documentation
 
 - [简体中文完整说明书 / Full manual (Chinese)](FrameCam-Manual-zh-CN.md)
